@@ -19,7 +19,9 @@
   --container: 1120px;
   --font-sans: "Outfit", sans-serif;
   --font-serif: "Source Serif 4", Georgia, serif;
-  --header-h: 76px;
+  --topbar-h: 40px;
+  --nav-h: 76px;
+  --header-h: calc(var(--topbar-h) + var(--nav-h));
 }
 
 *,
@@ -135,8 +137,56 @@ ol {
   box-shadow: 0 8px 30px rgba(11, 21, 32, 0.06);
 }
 
+.top-bar {
+  background: var(--ink);
+  color: rgba(255, 255, 255, 0.88);
+  min-height: var(--topbar-h);
+  font-size: 0.88rem;
+}
+
+.top-bar-inner {
+  min-height: var(--topbar-h);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding-block: 0.35rem;
+}
+
+.top-bar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.top-bar-link:hover {
+  color: #fff;
+}
+
+.top-bar-label {
+  color: rgba(255, 255, 255, 0.62);
+  font-weight: 500;
+}
+
+.top-bar-sep {
+  width: 1px;
+  align-self: stretch;
+  min-height: 1rem;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.top-bar-auth {
+  font-weight: 600;
+  color: #fff;
+}
+
 .header-inner {
-  min-height: var(--header-h);
+  min-height: var(--nav-h);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -645,12 +695,50 @@ ol {
   border-bottom: 1px solid var(--line);
 }
 
-.contact-form-wrap {
+.contact-form-wrap,
+.auth-card,
+.dashboard-panel {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: calc(var(--radius) + 2px);
   padding: 1.5rem;
   box-shadow: var(--shadow);
+}
+
+.auth-layout {
+  max-width: 480px;
+}
+
+.auth-hint {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+
+.auth-hint strong {
+  color: var(--ink);
+}
+
+.dashboard-meta {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.dashboard-meta li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--slate);
+}
+
+.dashboard-meta strong {
+  color: var(--ink);
 }
 
 .contact-form {
@@ -845,6 +933,15 @@ ol {
 @media (max-width: 560px) {
   .container {
     width: min(calc(100% - 1.5rem), var(--container));
+  }
+
+  .top-bar-inner {
+    justify-content: center;
+    gap: 0.65rem 1rem;
+  }
+
+  .top-bar-link {
+    font-size: 0.82rem;
   }
 
   .hero-actions {

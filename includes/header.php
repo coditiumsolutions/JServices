@@ -2,10 +2,12 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/../config/config.php';
+require_once __DIR__ . '/auth.php';
 
 $pageTitle = $pageTitle ?? SITE_NAME;
 $pageDescription = $pageDescription ?? 'J Services delivers reliable IT services and outsourcing partnerships for growing businesses.';
 $bodyClass = $bodyClass ?? '';
+$loggedInUser = current_user();
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -23,6 +25,26 @@ $bodyClass = $bodyClass ?? '';
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
+        <div class="top-bar">
+            <div class="container top-bar-inner">
+                <a class="top-bar-link" href="tel:<?= e(SITE_PHONE_TEL) ?>">
+                    <span class="top-bar-label">Mob No:</span>
+                    <span><?= e(SITE_PHONE) ?></span>
+                </a>
+                <a class="top-bar-link" href="mailto:<?= e(SITE_EMAIL) ?>">
+                    <span class="top-bar-label">Email:</span>
+                    <span><?= e(SITE_EMAIL) ?></span>
+                </a>
+                <span class="top-bar-sep" aria-hidden="true"></span>
+                <?php if ($loggedInUser): ?>
+                    <a class="top-bar-link top-bar-auth" href="<?= e(page_url('dashboard.php')) ?>">Dashboard</a>
+                    <a class="top-bar-link top-bar-auth" href="<?= e(page_url('logout.php')) ?>">Logout</a>
+                <?php else: ?>
+                    <a class="top-bar-link top-bar-auth" href="<?= e(page_url('login.php')) ?>">Login</a>
+                <?php endif; ?>
+            </div>
+        </div>
+
         <div class="container header-inner">
             <a class="brand" href="<?= e(page_url('index.php')) ?>">
                 <span class="brand-mark" aria-hidden="true">J</span>

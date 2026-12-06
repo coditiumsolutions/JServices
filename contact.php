@@ -30,7 +30,7 @@ unset($_SESSION['contact_old'], $_SESSION['contact_errors']);
             <p>
                 Prefer email? Reach us at
                 <a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a>
-                or call <a href="tel:+15550102040"><?= e(SITE_PHONE) ?></a>.
+                or call <a href="tel:<?= e(SITE_PHONE_TEL) ?>"><?= e(SITE_PHONE) ?></a>.
             </p>
             <ul class="contact-points">
                 <li>Managed IT and support</li>

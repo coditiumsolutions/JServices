@@ -29,7 +29,7 @@ declare(strict_types=1);
                 <h2>Contact</h2>
                 <ul class="footer-contact">
                     <li><a href="mailto:<?= e(SITE_EMAIL) ?>"><?= e(SITE_EMAIL) ?></a></li>
-                    <li><a href="tel:+15550102040"><?= e(SITE_PHONE) ?></a></li>
+                    <li><a href="tel:<?= e(SITE_PHONE_TEL) ?>"><?= e(SITE_PHONE) ?></a></li>
                     <li><?= e(SITE_ADDRESS) ?></li>
                 </ul>
             </div>

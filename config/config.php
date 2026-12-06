@@ -7,8 +7,9 @@ if (session_status() === PHP_SESSION_NONE) {
 
 define('SITE_NAME', 'J Services');
 define('SITE_TAGLINE', 'IT Services & Outsourcing');
-define('SITE_EMAIL', 'hello@jservices.local');
-define('SITE_PHONE', '+1 (555) 010-2040');
+define('SITE_EMAIL', 'jservices@gmail.com');
+define('SITE_PHONE', '03005556666');
+define('SITE_PHONE_TEL', '03005556666');
 define('SITE_ADDRESS', 'Serving clients worldwide');
 
 $scriptName = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? ''));
