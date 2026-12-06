@@ -1,0 +1,12 @@
+# Local form submissions and env
+storage/contact-submissions.log
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.local.json
